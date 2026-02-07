@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Rose Day</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden;
+}
+
+/* ---------- PAGE 1 ---------- */
+.page1 {
+    height: 100vh;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4, #fad0c4);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    transition: 1s;
+}
+
+.page1 h1 {
+    font-size: 40px;
+    color: white;
+    margin-bottom: 10px;
+}
+
+.page1 p {
+    font-size: 20px;
+    color: white;
+}
+
+.btn {
+    margin-top: 30px;
+    padding: 12px 30px;
+    font-size: 18px;
+    border: none;
+    border-radius: 30px;
+    background: white;
+    color: #ff4b6e;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #ff4b6e;
+    color: white;
+}
+
+/* ---------- PAGE 2 ---------- */
+.page2 {
+    height: 100vh;
+    background: radial-gradient(circle, #ffdde1, #ee9ca7);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* ROSE */
+.rose {
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    background: radial-gradient(circle at center, #ff1744 30%, #b71c1c 80%);
+    position: relative;
+    cursor: pointer;
+    transition: 1s;
+    box-shadow: 0 0 40px rgba(255,0,0,0.6);
+}
+
+/* Hidden image inside rose */
+.rose img {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    transition: 1s;
+    box-shadow: 0 0 20px white;
+}
+
+/* Open animation */
+.rose.open {
+    transform: scale(1.2) rotate(20deg);
+    background: radial-gradient(circle at center, #ff6f91 20%, #880e4f 90%);
+}
+
+.rose.open img {
+    transform: translate(-50%, -50%) scale(1);
+}
+
+/* Fireworks */
+.firework {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    background: white;
+    border-radius: 50%;
+    animation: explode 1s ease-out forwards;
+}
+
+@keyframes explode {
+    from { transform: scale(1); opacity:1; }
+    to { transform: scale(20); opacity:0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page1" id="page1">
+    <h1>As today is ROSE day</h1>
+    <p>i made this small gift sort of for youu</p>
+    <button class="btn" onclick="goNext()">Go to Next</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page2" id="page2">
+    <div class="rose" onclick="openRose()" id="rose">
+        <!-- PUT YOUR IMAGE NAME BELOW -->
+        <img src="rose.png" id="roseImage">
+    </div>
+</div>
+
+<script>
+function goNext() {
+    document.getElementById("page1").style.display = "none";
+    document.getElementById("page2").style.display = "flex";
+}
+
+function openRose() {
+    let rose = document.getElementById("rose");
+    rose.classList.add("open");
+
+    // Fireworks effect
+    for(let i=0;i<20;i++){
+        let fw = document.createElement("div");
+        fw.classList.add("firework");
+        fw.style.top = Math.random()*100 + "%";
+        fw.style.left = Math.random()*100 + "%";
+        fw.style.background = `hsl(${Math.random()*360},100%,70%)`;
+        document.body.appendChild(fw);
+
+        setTimeout(()=>{ fw.remove(); },1000);
+    }
+}
+</script>
+
+</body>
+</html>
